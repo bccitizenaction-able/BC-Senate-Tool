@@ -1,5 +1,5 @@
 Bill C-39 BC Senate Action Tool — Outreach Copy
-Replace [https://bccitizenaction-able.github.io/BC-Senate-Tool/] and [GITHUB_URL] with your live site and repository links before sending or posting.
+Replace [https://bccitizenaction-able.github.io/BC-Senate-Tool/] and [https://github.com/bccitizenaction-able/BC-Senate-Tool/tree/main] with your live site and repository links before sending or posting.
 1. Email Pitch to BC Environmental, Marine & Watershed Groups
 (Send to comms/campaigns leads at Raincoast, Ecojustice, Georgia Strait Alliance, Watershed Watch Salmon Society, West Coast Environmental Law, Islands Trust circles, or local streamkeepers.)
 
@@ -9,7 +9,7 @@ Hi [Name / Team],
 
 I'm an independent builder on Vancouver Island and I put together a quick, free, open-source web tool to help BC residents call or email BC Senators and the Special Senate Committee (CSCF) on Bill C-39 before the December 18 vote:
 
-Live tool: [https://bccitizenaction-able.github.io/BC-Senate-Tool/]Source code (MIT licence): [GITHUB_URL]
+Live tool: [https://bccitizenaction-able.github.io/BC-Senate-Tool/]Source code (MIT licence): [https://github.com/bccitizenaction-able/BC-Senate-Tool/tree/main]
 
 A few quick details in case it's useful to share with your supporters or volunteers this week:
 
@@ -44,7 +44,7 @@ Bill C-39 (Building Canada Strong Act) cleared the House and hits its Senate Thi
 Because identical copy-paste form letters usually get lumped into one tally by parliamentary staff, I threw together a single-file static page focused on short phone calls and personalized emails to BC Senators and the Special Senate Committee (CSCF):
 
 Live page: [https://bccitizenaction-able.github.io/BC-Senate-Tool/]
-GitHub repo (MIT licence, single HTML file): [GITHUB_URL]
+GitHub repo (MIT licence, single HTML file): [https://github.com/bccitizenaction-able/BC-Senate-Tool/tree/main]
 
 What it does:
 
