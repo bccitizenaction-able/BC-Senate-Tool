@@ -657,10 +657,9 @@
         salutation: "Senator Manning",
         role: "CSCF Chair",
         caucus: "C",
-        province: "Newfoundland & Labrador",
-        phone: "613-947-4203",
-        email: "fabian.manning@sen.parl.gc.ca",
-        priority: true,
+           let contactedIds = new Set(JSON.parse(localStorage.getItem("c39_contacted") || "[]"));
+    let activeTarget = null;
+    let activeMode = "call"; 
         isBC: false,
         isCSCF: true,
         note: "Chair of the Special Senate Committee overseeing clause-by-clause review of Bill C-39."
