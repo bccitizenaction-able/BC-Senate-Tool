@@ -1,7 +1,7 @@
 Bill C-39 BC Senate Action Tool
 A lightweight, single-file, zero-tracking civic web page built to help British Columbians call or email BC Senators and members of the Special Senate Committee on the Building Canada Strong Act (CSCF) ahead of the December 18, 2026 final Senate vote on federal Bill C-39.
 
-Live Tool: [LIVE_URL]
+Live Tool: [https://bccitizenaction-able.github.io/BC-Senate-Tool/CB]
 Why This Exists
 Bill C-39 (Building Canada Strong Act) cleared the House of Commons and is facing a final Senate vote by December 18, 2026. Because the House adjourned for the winter break on December 9, passing even one narrow Senate amendment stops rushed pre-Christmas Royal Assent and sends the bill back to Parliament in late January 2027.
 
