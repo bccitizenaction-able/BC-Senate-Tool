@@ -657,9 +657,10 @@
         salutation: "Senator Manning",
         role: "CSCF Chair",
         caucus: "C",
-           let contactedIds = new Set(JSON.parse(localStorage.getItem("c39_contacted") || "[]"));
-    let activeTarget = null;
-    let activeMode = "call"; 
+        province: "Newfoundland & Labrador",
+        phone: "613-947-4203",
+        email: "fabian.manning@sen.parl.gc.ca",
+        priority: true,
         isBC: false,
         isCSCF: true,
         note: "Chair of the Special Senate Committee overseeing clause-by-clause review of Bill C-39."
@@ -1003,17 +1004,17 @@
       const personal = document.getElementById("personalNote").value.trim();
       const asks = getSelectedAsks();
       const askLines = asks.length
-        ? asks.map((k, i) => `${i + 1}. ${ASK_COPY[k].shortCall}`).join("\\n")
+        ? asks.map((k, i) => `${i + 1}. ${ASK_COPY[k].shortCall}`).join("\n")
         : "1. Restore the 5-year sunset clause (Clauses 109–111) and keep binding environmental safeguards in statute.";
 
       return [
         `Hello, my name is ${name}, calling from ${region}.`,
         `I'm calling to leave a brief message for ${target.salutation} regarding Bill C-39 ahead of the Senate vote by December 18.`,
-        personal ? `\\n${personal}` : "",
-        `\\nI support responsible Canadian infrastructure, and I am asking ${target.salutation} to support practical Senate amendments to:`,
+        personal ? `\n${personal}` : "",
+        `\nI support responsible Canadian infrastructure, and I am asking ${target.salutation} to support practical Senate amendments to:`,
         askLines,
-        `\\nThank you for passing this message along to ${target.salutation}'s office.`
-      ].filter(Boolean).join("\\n");
+        `\nThank you for passing this message along to ${target.salutation}'s office.`
+      ].filter(Boolean).join("\n");
     }
 
     function buildEmail(target) {
@@ -1028,7 +1029,7 @@
       const askBullets = (asks.length ? asks : ["sunset", "conditions"]).map((k, idx) => {
         const variants = ASK_COPY[k].emailVariants;
         return `• ${pick(variants, idx + target.id.length)}`;
-      }).join("\\n\\n");
+      }).join("\n\n");
 
       const body = [
         `Dear ${target.salutation},`,
@@ -1044,7 +1045,7 @@
         "",
         "Sincerely,",
         name
-      ].join("\\n");
+      ].join("\n");
 
       return { subject, body };
     }
@@ -1087,6 +1088,7 @@
           <textarea id="emailBodyInput" style="min-height:240px;margin-bottom:12px;">${escapeHtml(body)}</textarea>
           <div class="modal-actions">
             <a class="btn btn-primary" href="${mailtoHref}" id="openMailBtn">✉️ Open in Email App</a>
+            <button class="btn btn-secondary" type="button" id="copyAddressBtn">Copy Address</button>
             <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Full Email</button>
             <button class="btn btn-secondary" type="button" id="shuffleBtn">↻ Shuffle Wording</button>
             <button class="btn btn-accent" type="button" id="markEmailDoneBtn">Mark as Sent ✓</button>
@@ -1108,8 +1110,11 @@
           markContacted(target.id);
           closeModal();
         });
+        document.getElementById("copyAddressBtn").addEventListener("click", (e) => {
+          copyText(target.email, e.target, "Address Copied ✓");
+        });
         document.getElementById("copyEmailBtn").addEventListener("click", (e) => {
-          const full = `To: ${target.email}\\nSubject: ${subjEl.value}\\n\\n${bodyEl.value}`;
+          const full = `To: ${target.email}\nSubject: ${subjEl.value}\n\n${bodyEl.value}`;
           copyText(full, e.target, "Copied Email ✓");
           markContacted(target.id);
         });
