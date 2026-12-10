@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bill C-39 Senate Safeguards — 60-Second BC Civic Action Tool</title>
+  <meta name="description" content="Bill C-39 hits a final Senate vote by Dec 18, 2026. Take 60 seconds to call or email BC Senators and CSCF committee members asking for a 5-year sunset clause and statutory environmental guardrails." />
+
+  <!-- Social Link Preview (Open Graph / Bluesky / SMS / WhatsApp) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bill C-39 Senate Vote (Dec 18): 60 Seconds to Ask for Safeguards" />
+  <meta property="og:description" content="Free, open-source, zero-tracking tool to call or email BC Senators & CSCF committee members before the Dec 18 vote. Pro-Canada, pro-safeguards." />
+  <!-- Replace og:url and og:image with your deployed domain once live -->
+  <meta property="og:url" content="https://example.org/c39-senate-tracker" />
+  <meta name="twitter:card" content="summary" />
+
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-alt: #eef2ec;
+      --ink: #17211d;
+      --muted: #52615b;
+      --border: #d5ddd7;
+      --primary: #1b5e43;
+      --primary-hover: #144933;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --danger: #991b1b;
+      --danger-bg: #fee2e2;
+      --info-bg: #e0f2fe;
+      --info-ink: #075985;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(23, 33, 29, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      background: var(--ink);
+      color: #f8faf9;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .topbar strong { color: #fde68a; }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--surface-alt);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 4vw, 2.05rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .callout {
+      background: var(--surface-alt);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+    }
+    .callout strong { display: block; color: var(--ink); margin-bottom: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+    .helper {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: var(--primary);
+    }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .chip:hover { background: #dce6de; }
+
+    .ask-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ask-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .ask-item:has(input:checked) {
+      border-color: var(--primary);
+      background: #f2f8f5;
+    }
+    .ask-item input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .ask-title { font-weight: 700; font-size: 0.95rem; }
+    .ask-desc { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .badge-high { background: #dcfce7; color: #166534; }
+    .badge-med { background: var(--accent-bg); color: var(--accent); }
+    .badge-caucus { background: var(--surface-alt); color: var(--muted); }
+    .badge-bc { background: var(--info-bg); color: var(--info-ink); }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .senator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .sen-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sen-card.contacted {
+      border-color: #86efac;
+      background: #f7fdf9;
+    }
+    .sen-name { font-weight: 700; font-size: 1rem; margin: 0 0 3px; }
+    .sen-meta { font-size: 0.82rem; color: var(--muted); margin: 0 0 6px; }
+    .sen-note { font-size: 0.82rem; color: var(--ink); background: var(--surface-alt); padding: 6px 8px; border-radius: 6px; }
+    .sen-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-alt); color: var(--ink); border-color: var(--border); }
+    .btn-secondary:hover { background: #dfe7e1; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #92400e; }
+
+    .committee-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+
+    .after-action {
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: none;
+    }
+    .after-action.visible { display: block; }
+    .after-action h3 { margin: 0 0 6px; font-size: 1.05rem; color: #065f46; }
+    .after-action p { margin: 0 0 12px; font-size: 0.9rem; color: #064e3b; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.1rem; }
+    .close-btn {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .script-box {
+      background: #f9faf8;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 0.93rem;
+      white-space: pre-wrap;
+      margin: 10px 0 14px;
+    }
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .warn-inline {
+      background: var(--accent-bg);
+      color: #78350f;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .warn-inline.show { display: block; }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    footer a { color: var(--primary); }
+  </style>
+</head>
+<body>
+
+  <div class="topbar" id="countdownBar">
+    Senate Final Reading deadline on Bill C-39: <strong>December 18, 2026</strong> — <span id="countdownText">calculating...</span>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <span class="eyebrow">Non-Partisan BC Civic Action • Open Source • Zero Tracking</span>
+      <h1>Ask the Senate to Put Bill C-39 Safeguards in Ink, Not Pencil</h1>
+      <p>
+        Bill C-39 (the <em>Building Canada Strong Act</em>) cleared the House of Commons and faces a final Senate vote by <strong>December 18, 2026</strong>.
+        Because the House is adjourned for winter break, passing even <strong>one narrow Senate amendment</strong>—such as restoring the 5-year sunset clause or protecting existing BC environmental conditions—sends the bill back to Parliament in late January instead of rushing Royal Assent before Christmas.
+      </p>
+      <div class="callout-grid">
+        <div class="callout">
+          <strong>Calls beat form emails</strong>
+          50–300 polite, unique calls &amp; emails to key Senators carry more weight than thousands of copy-paste form letters.
+        </div>
+        <div class="callout">
+          <strong>Pro-Canada, pro-safeguards</strong>
+          This tool asks for clear legal guardrails and accountability—not blocking responsible Canadian infrastructure.
+        </div>
+        <div class="callout">
+          <strong>100% private &amp; local</strong>
+          No cookies, no analytics, no email lists. Everything runs inside your own browser.
+        </div>
+      </div>
+    </header>
+
+    <section class="after-action" id="afterActionBox" aria-live="polite">
+      <h3>Nice work — <span id="contactCount">0</span> office(s) contacted!</h3>
+      <p>
+        Senate staffers notice when multiple calls arrive from BC residents in the same week. Text this 60-second tool to 2 friends or neighbours on the Island or mainland to multiply your impact.
+      </p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="copyShareBtn" type="button">Copy Short Share Message (SMS / WhatsApp)</button>
+        <button class="btn btn-secondary" id="copyRedditBtn" type="button">Copy Community Post (Reddit / Facebook)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2>Add Your BC Context (Makes Your Message Impossible to Filter Out)</h2>
+      </div>
+      <p class="helper">
+        Parliamentary staffers filter out identical templates. One honest sentence about where you live or why you care turns a template into a real constituent contact.
+      </p>
+
+      <div class="form-row">
+        <div>
+          <label class="field-label" for="regionSelect">Where in BC do you live?</label>
+          <select id="regionSelect">
+            <option value="Vancouver Island">Vancouver Island</option>
+            <option value="the Gulf Islands">Gulf Islands</option>
+            <option value="the Lower Mainland / Fraser Valley">Lower Mainland / Fraser Valley</option>
+            <option value="the BC Interior">BC Interior</option>
+            <option value="Northern BC / North Coast">Northern BC / North Coast</option>
+            <option value="British Columbia">Elsewhere in British Columbia</option>
+            <option value="Canada">Outside BC (Canadian resident)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="senderName">Your Name &amp; Town (optional, for sign-off)</label>
+          <input type="text" id="senderName" placeholder="e.g., Alex M., Nanaimo, BC" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="personalNote">One sentence in your own words: Why does this matter to you?</label>
+        <textarea id="personalNote" placeholder="Example: I live on Vancouver Island and depend on a healthy Salish Sea and Fraser salmon runs, and I want clear legal safeguards alongside responsible economic growth."></textarea>
+        <div class="chips" aria-label="Example ideas to adapt">
+          <button type="button" class="chip" data-example="I live near the Salish Sea and care deeply about protecting wild Fraser salmon and the 77 remaining Southern Resident killer whales alongside responsible trade.">Salish Sea &amp; salmon</button>
+          <button type="button" class="chip" data-example="I support strengthening Canada's economy, but permanent cabinet override powers without a sunset clause set a dangerous precedent for any future government.">Sunset clause &amp; democracy</button>
+          <button type="button" class="chip" data-example="Our local fisheries and coastal tourism businesses rely on clean watersheds and binding environmental conditions that cannot be quietly weakened later.">Local coastal economy</button>
+          <button type="button" class="chip" data-example="As a working Canadian, I am concerned about giving ministers open-ended Section 107 strike-intervention powers without an independent emergency threshold.">Fair bargaining (s. 107)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">2</span>
+        <h2>Choose 1–3 Narrow, Winnable Safeguards to Request</h2>
+      </div>
+      <p class="helper">
+        Focused, practical amendments have the strongest chance of passing the Senate before December 18. The top two are pre-selected.
+      </p>
+
+      <div class="ask-list" id="askList">
+        <label class="ask-item">
+          <input type="checkbox" value="sunset" checked />
+          <div>
+            <div class="ask-title">Restore the 5-Year Sunset Clause &amp; Parliamentary Oversight <span class="badge badge-high">Highest Senate Odds</span></div>
+            <div class="ask-desc">Amend Clauses 109–111 so extraordinary Cabinet order-making powers expire unless Parliament reviews and renews them, paired with formal parliamentary oversight.</div>
+          </div>
+        </label>
+
+        <label class="ask-item">
+          <input type="checkbox" value="conditions" checked />
+          <div>
+            <div class="ask-title">Protect Existing Environmental Conditions &amp; Biological Standards <span class="badge badge-high">High BC Impact</span></div>
+            <div class="ask-desc">Bar ministers from retroactively weakening existing permit safeguards (such as Roberts Bank Terminal 2 whale &amp; estuary conditions under Clauses 53, 100–101, 160) and ensure economic feasibility tests (Clauses 177, 183) cannot override Species at Risk or Fisheries Act survival standards.</div>
+          </div>
+        </label>
+
+        <label class="ask-item">
+          <input type="checkbox" value="earlyworks" />
+          <div>
+            <div class="ask-title">Restrict Pre-Assessment "Early Works" Construction <span class="badge badge-med">Targeted Fix</span></div>
+            <div class="ask-desc">Tighten Clause 5 so irreversible clearing, roads, or site disturbance cannot proceed before impact assessments and baseline watershed studies conclude.</div>
+          </div>
+        </label>
+
+        <label class="ask-item">
+          <input type="checkbox" value="s107" />
+          <div>
+            <div class="ask-title">Add Guardrails &amp; Emergency Thresholds to Section 107 Labour Powers</div>
+            <div class="ask-desc">Require a clear emergency threshold, fixed time limits, and mandatory consultation before the Labour Minister can halt lawful strikes or impose arbitration under Part 3, Division 1.</div>
+          </div>
+        </label>
+
+        <label class="ask-item">
+          <input type="checkbox" value="sec35" />
+          <div>
+            <div class="ask-title">Ensure Workable Consultation Timelines &amp; Section 35 Respect</div>
+            <div class="ask-desc">Allow flexible review timelines for complex projects traversing unceded territories so compressed clocks do not trigger years of costly constitutional injunctions and delays.</div>
+          </div>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h2>Call (Best) or Email Key Senators</h2>
+      </div>
+      <p class="helper">
+        Start with <strong>Priority Targets</strong>—BC Senators on the Special Committee (CSCF) and committee leadership. Even 2 calls takes under 3 minutes.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-filter="priority" type="button">Priority Targets (5)</button>
+        <button class="tab-btn" data-filter="bc" type="button">All BC Senators (5)</button>
+        <button class="tab-btn" data-filter="cscf" type="button">Full CSCF Committee (15)</button>
+      </div>
+
+      <div class="senator-grid" id="senatorGrid"></div>
+
+      <div class="committee-bar">
+        <div>
+          <strong>Also copy the official committee record:</strong>
+          <code>cscf@sen.parl.gc.ca</code> (Special Senate Committee on the Building Canada Strong Act)
+        </div>
+        <button class="btn btn-secondary" id="emailCommitteeBtn" type="button">Draft Email to Committee Clerk</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>
+        Data verified against <a href="https://sencanada.ca/en/committees/cscf/45-1" target="_blank" rel="noopener">sencanada.ca (CSCF 45-1)</a> &amp;
+        <a href="https://www.parl.ca/legisinfo/en/bill/45-1/c-39" target="_blank" rel="noopener">LEGISinfo Bill C-39</a> as of Dec 10, 2026.
+      </p>
+      <p>
+        Free &amp; Open Source (MIT Licence) • Informational civic tool only, not legal advice • Fork or host freely on GitHub Pages or Cloudflare Pages.
+      </p>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Action</h3>
+          <div id="modalSubtitle" style="font-size:0.85rem;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="warn-inline" id="personalWarn">
+        Tip: You haven't added a personal sentence in Step 1 yet. Adding even 10 words of your own makes Senate offices far more likely to log and read your message.
+      </div>
+
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const SENATORS = [
+      {
+        id: "wilson",
+        name: "Sen. Duncan Wilson",
+        salutation: "Senator Wilson",
+        role: "CSCF Deputy Chair",
+        caucus: "PSG",
+        province: "British Columbia",
+        phone: "343-991-5547",
+        email: "duncan.wilson@sen.parl.gc.ca",
+        priority: true,
+        isBC: true,
+        isCSCF: true,
+        note: "BC Deputy Chair on CSCF; former VP of Environment & External Affairs at Vancouver Fraser Port Authority—understands Salish Sea & RBT2 conditions deeply."
+      },
+      {
+        id: "woo",
+        name: "Sen. Yuen Pau Woo",
+        salutation: "Senator Woo",
+        role: "CSCF Member",
+        caucus: "ISG",
+        province: "British Columbia",
+        phone: "613-995-9244",
+        email: "yuenpau.woo@sen.parl.gc.ca",
+        priority: true,
+        isBC: true,
+        isCSCF: true,
+        note: "BC Independent Senator sitting directly on CSCF and Joint Chair of Scrutiny of Regulations."
+      },
+      {
+        id: "yussuff",
+        name: "Sen. Hassan Yussuff",
+        salutation: "Senator Yussuff",
+        role: "CSCF Deputy Chair",
+        caucus: "ISG",
+        province: "Ontario",
+        phone: "613-944-1108",
+        email: "h.yussuff@sen.parl.gc.ca",
+        priority: true,
+        isBC: false,
+        isCSCF: true,
+        note: "Publicly called removing the 5-year sunset clause 'a complete mistake' and pressed officials on Section 107 limits."
+      },
+      {
+        id: "gignac",
+        name: "Sen. Clément Gignac",
+        salutation: "Senator Gignac",
+        role: "CSCF Deputy Chair",
+        caucus: "CSG",
+        province: "Quebec (Kennebec)",
+        phone: "613-944-1113",
+        email: "clement.gignac@sen.parl.gc.ca",
+        priority: true,
+        isBC: false,
+        isCSCF: true,
+        note: "Questioned the lack of statutory parliamentary oversight over Bill C-39's new corridor & regulatory powers."
+      },
+      {
+        id: "manning",
+        name: "Sen. Fabian Manning",
+        salutation: "Senator Manning",
+        role: "CSCF Chair",
+        caucus: "C",
+        province: "Newfoundland & Labrador",
+        phone: "613-947-4203",
+        email: "fabian.manning@sen.parl.gc.ca",
+        priority: true,
+        isBC: false,
+        isCSCF: true,
+        note: "Chair of the Special Senate Committee overseeing clause-by-clause review of Bill C-39."
+      },
+      {
+        id: "dhillon",
+        name: "Sen. Baltej S. Dhillon",
+        salutation: "Senator Dhillon",
+        role: "BC Senator",
+        caucus: "ISG",
+        province: "British Columbia",
+        phone: "343-991-5533",
+        email: "baltej.dhillon@sen.parl.gc.ca",
+        priority: false,
+        isBC: true,
+        isCSCF: false,
+        note: "Independent BC Senator voting on Senate amendments and Third Reading."
+      },
+      {
+        id: "greenwood",
+        name: "Sen. Margo Greenwood",
+        salutation: "Senator Greenwood",
+        role: "BC Senator",
+        caucus: "ISG",
+        province: "British Columbia",
+        phone: "613-996-1263",
+        email: "margo.greenwood@sen.parl.gc.ca",
+        priority: false,
+        isBC: true,
+        isCSCF: false,
+        note: "BC Independent Senator and Indigenous scholar voting on amendments and Third Reading."
+      },
+      {
+        id: "martin",
+        name: "Sen. Yonah Martin",
+        salutation: "Senator Martin",
+        role: "Deputy Opposition Leader",
+        caucus: "C",
+        province: "British Columbia",
+        phone: "613-947-4078",
+        email: "martin@sen.parl.gc.ca",
+        priority: false,
+        isBC: true,
+        isCSCF: false,
+        note: "BC Senator and Deputy Leader of the Opposition in the Senate."
+      },
+      {
+        id: "boehm",
+        name: "Sen. Peter M. Boehm",
+        salutation: "Senator Boehm",
+        role: "CSCF Member",
+        caucus: "ISG",
+        province: "Ontario",
+        phone: "613-943-8226",
+        email: "peter.boehm@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Independent Senators Group member on CSCF."
+      },
+      {
+        id: "cuzner",
+        name: "Sen. Rodger Cuzner",
+        salutation: "Senator Cuzner",
+        role: "CSCF Member",
+        caucus: "PSG",
+        province: "Nova Scotia",
+        phone: "613-995-1928",
+        email: "rodger.cuzner@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Progressive Senate Group member on CSCF."
+      },
+      {
+        id: "hebert",
+        name: "Sen. Martine Hébert",
+        salutation: "Senator Hébert",
+        role: "CSCF Member",
+        caucus: "ISG",
+        province: "Quebec (Victoria)",
+        phone: "343-991-4123",
+        email: "martine.hebert@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Independent Senators Group member on CSCF."
+      },
+      {
+        id: "miville",
+        name: "Sen. Julie Miville-Dechêne",
+        salutation: "Senator Miville-Dechêne",
+        role: "CSCF Member",
+        caucus: "PSG",
+        province: "Quebec (Inkerman)",
+        phone: "613-943-4780",
+        email: "julie.miville-dechene@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Progressive Senate Group member on CSCF."
+      },
+      {
+        id: "mohamed",
+        name: "Sen. Farah Mohamed",
+        salutation: "Senator Mohamed",
+        role: "CSCF Member",
+        caucus: "ISG",
+        province: "Ontario",
+        phone: "343-991-5545",
+        email: "farah.mohamed@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Independent Senators Group member on CSCF."
+      },
+      {
+        id: "patterson",
+        name: "Sen. Rebecca Patterson",
+        salutation: "Senator Patterson",
+        role: "CSCF Member",
+        caucus: "CSG",
+        province: "Ontario",
+        phone: "613-995-2185",
+        email: "rebecca.patterson@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Canadian Senators Group member on CSCF."
+      },
+      {
+        id: "prosper",
+        name: "Sen. Paul (PJ) Prosper",
+        salutation: "Senator Prosper",
+        role: "CSCF Member",
+        caucus: "CSG",
+        province: "Nova Scotia",
+        phone: "613-995-2922",
+        email: "paul.prosper@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Canadian Senators Group member on CSCF; Mi'kmaw leader & former Chief."
+      },
+      {
+        id: "quinn",
+        name: "Sen. Jim Quinn",
+        salutation: "Senator Quinn",
+        role: "CSCF Member",
+        caucus: "C",
+        province: "New Brunswick",
+        phone: "613-944-1050",
+        email: "jim.quinn@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Conservative member on CSCF; former Port Saint John CEO."
+      },
+      {
+        id: "wells",
+        name: "Sen. David M. Wells",
+        salutation: "Senator Wells",
+        role: "CSCF Member",
+        caucus: "C",
+        province: "Newfoundland & Labrador",
+        phone: "613-943-1788",
+        email: "davidwells@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Conservative member on CSCF."
+      },
+      {
+        id: "youance",
+        name: "Sen. Suze Youance",
+        salutation: "Senator Youance",
+        role: "CSCF Member",
+        caucus: "ISG",
+        province: "Quebec (Lauzon)",
+        phone: "613-995-0130",
+        email: "suze.youance@sen.parl.gc.ca",
+        priority: false,
+        isBC: false,
+        isCSCF: true,
+        note: "Independent Senators Group member on CSCF; civil engineer."
+      }
+    ];
+
+    const COMMITTEE_CLERK = {
+      id: "cscf-clerk",
+      name: "Special Senate Committee on Bill C-39 (CSCF)",
+      salutation: "Members of the Special Senate Committee on the Building Canada Strong Act",
+      role: "Official Committee Record",
+      caucus: "Senate of Canada",
+      province: "Ottawa",
+      phone: "343-543-9851",
+      email: "cscf@sen.parl.gc.ca"
+    };
+
+    const ASK_COPY = {
+      sunset: {
+        shortCall: "Restore the 5-year sunset clause (Clauses 109–111) and add formal parliamentary oversight so Cabinet's extraordinary powers are not permanent.",
+        emailVariants: [
+          "Restore the 5-year sunset clause in Clauses 109–111 and establish ongoing parliamentary oversight, so extraordinary Cabinet order-making powers must return to Parliament for renewal rather than becoming permanent.",
+          "Reinstate a clear expiry date (such as a 5-year sunset clause under Clauses 109–111) paired with formal parliamentary review, ensuring future governments remain accountable to Parliament when exercising sweeping regulatory discretion."
+        ]
+      },
+      conditions: {
+        shortCall: "Put environmental guardrails in statute—bar ministers from retroactively weakening existing BC permit conditions like Roberts Bank Terminal 2, and ensure economic feasibility tests cannot override Species at Risk or Fisheries Act survival standards.",
+        emailVariants: [
+          "Put key environmental safeguards into statute rather than discretionary directives: bar ministers from retroactively weakening existing approval conditions (such as Roberts Bank Terminal 2's whale and salmon protections under Clauses 53, 100–101, and 160), and ensure 'economic feasibility' wording in Clauses 177 and 183 cannot override biological survival thresholds under SARA and the Fisheries Act.",
+          "Protect existing legally binding environmental conditions from retroactive ministerial weakening (Clauses 53, 100–101, 160) and clarify that economic feasibility considerations (Clauses 177 and 183) remain subordinate to Species at Risk Act and Fisheries Act recovery requirements."
+        ]
+      },
+      earlyworks: {
+        shortCall: "Tighten Clause 5 so irreversible 'early works' construction and land clearing cannot start before environmental assessments finish.",
+        emailVariants: [
+          "Narrow Clause 5 so proponents cannot begin irreversible site clearing, access roads, or preliminary construction ('early works') before full environmental assessments and watershed studies are completed.",
+          "Amend Clause 5 to restrict pre-assessment 'early works' strictly to non-destructive activities, preventing irreversible land or stream alteration before final regulatory decisions are made."
+        ]
+      },
+      s107: {
+        shortCall: "Add a clear emergency threshold, time limits, and mandatory consultation to Section 107 strike-intervention powers.",
+        emailVariants: [
+          "Add clear statutory guardrails to the expanded Section 107 Canada Labour Code powers (Part 3, Division 1), including an objective emergency threshold, time limits, and mandatory consultation before halting lawful job action or imposing binding arbitration.",
+          "Place enforceable limits and an independent emergency threshold on ministerial Section 107 intervention powers in Part 3, Division 1 so collective bargaining rights remain meaningful across federal supply-chain sectors."
+        ]
+      },
+      sec35: {
+        shortCall: "Restore workable review timelines where projects cross unceded territories so rushed clocks don't trigger years of constitutional court injunctions.",
+        emailVariants: [
+          "Allow flexible review timelines for complex projects implicating Section 35 Aboriginal and Treaty rights in British Columbia, avoiding rushed administrative records that lead directly to Federal Court of Appeal injunctions and multi-year delays.",
+          "Provide workable consultation timelines and meaningful accommodation mechanisms for projects affecting Section 35 rights, recognizing that durable infrastructure certainty requires constitutionally sound consultation."
+        ]
+      }
+    };
+
+    const SUBJECT_TEMPLATES = [
+      "BC constituent request on Bill C-39: please support practical Senate safeguards",
+      "Bill C-39 before Dec 18: requesting a sunset clause & clear statutory guardrails",
+      "Respectful request from {region} regarding Bill C-39 amendments",
+      "Putting Bill C-39 safeguards in statute before Third Reading"
+    ];
+
+    const OPENERS = [
+      "I am writing to you from {region} ahead of the Senate's upcoming vote on Bill C-39 (the Building Canada Strong Act).",
+      "As a resident of {region}, I am reaching out respectfully as the Senate considers Bill C-39 ahead of the December 18 deadline.",
+      "I live in {region} and am writing to ask for your support for targeted, practical Senate amendments to Bill C-39."
+    ];
+
+    const CLOSERS = [
+      "Supporting responsible Canadian infrastructure and maintaining clear, binding legal guardrails go hand in hand. Even narrow Senate amendments to strengthen accountability will make this legislation far more durable for British Columbia and Canada.",
+      "Canadians want strong economic corridors that are built to last—and durable projects depend on clear parliamentary oversight and trustworthy environmental rules rather than permanent ministerial discretion.",
+      "Thank you for exercising the Senate's role of sober second thought on this fast-moving legislation and for considering these targeted safeguards before Third Reading."
+    ];
+
+    let currentFilter = "priority";
+
+    let contactedIds = new Set(JSON.parse(localStorage.getItem("c39_contacted") || "[]"));
+|---|
+    let activeMode = "call";
+    let variantSeed = Math.floor(Math.random() * 100);
+
+    const senatorGrid = document.getElementById("senatorGrid");
+    const modal = document.getElementById("actionModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalBody = document.getElementById("modalBody");
+    const personalWarn = document.getElementById("personalWarn");
+    const afterActionBox = document.getElementById("afterActionBox");
+    const contactCount = document.getElementById("contactCount");
+
+    function updateCountdown() {
+      const deadline = new Date("2026-12-18T17:00:00-05:00");
+      const now = new Date();
+      const diffMs = deadline - now;
+      const el = document.getElementById("countdownText");
+      if (diffMs <= 0) {
+        el.textContent = "Final Reading window reached — check LEGISinfo for status.";
+        return;
+      }
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      el.textContent = `${days} day${days === 1 ? "" : "s"}, ${hours} hr${hours === 1 ? "" : "s"} remaining`;
+    }
+
+    function getSelectedAsks() {
+      return Array.from(document.querySelectorAll('#askList input:checked')).map(cb => cb.value);
+    }
+
+    function pick(arr, offset = 0) {
+      return arr[(variantSeed + offset) % arr.length];
+    }
+
+    function markContacted(id) {
+      contactedIds.add(id);
+      localStorage.setItem("c39_contacted", JSON.stringify([...contactedIds]));
+      renderAfterAction();
+      renderSenators();
+    }
+
+    function renderAfterAction() {
+      if (contactedIds.size > 0) {
+        contactCount.textContent = contactedIds.size;
+        afterActionBox.classList.add("visible");
+      }
+    }
+
+    function renderSenators() {
+      const list = SENATORS.filter(s => {
+        if (currentFilter === "priority") return s.priority;
+        if (currentFilter === "bc") return s.isBC;
+        return s.isCSCF;
+      });
+
+      senatorGrid.innerHTML = list.map(s => {
+        const done = contactedIds.has(s.id);
+        return `
+          <article class="sen-card ${done ? "contacted" : ""}">
+            <div>
+              <h3 class="sen-name">${s.name} ${done ? '<span class="badge badge-high">Contacted ✓</span>' : ''}</h3>
+              <p class="sen-meta">
+                <strong>${s.role}</strong> • ${s.province}
+                <span class="badge badge-caucus">${s.caucus}</span>
+                ${s.isBC ? '<span class="badge badge-bc">BC</span>' : ''}
+              </p>
+              <div class="sen-note">${s.note}</div>
+            </div>
+            <div class="sen-actions">
+              <button class="btn btn-primary" type="button" data-action="call" data-id="${s.id}">📞 Call Office</button>
+              <button class="btn btn-secondary" type="button" data-action="email" data-id="${s.id}">✉️ Email</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function buildCallScript(target) {
+      const region = document.getElementById("regionSelect").value;
+      const name = document.getElementById("senderName").value.trim() || "[Your Name]";
+      const personal = document.getElementById("personalNote").value.trim();
+      const asks = getSelectedAsks();
+      const askLines = asks.length
+        ? asks.map((k, i) => `${i + 1}. ${ASK_COPY[k].shortCall}`).join("\\n")
+        : "1. Restore the 5-year sunset clause (Clauses 109–111) and keep binding environmental safeguards in statute.";
+
+      return [
+        `Hello, my name is ${name}, calling from ${region}.`,
+        `I'm calling to leave a brief message for ${target.salutation} regarding Bill C-39 ahead of the Senate vote by December 18.`,
+        personal ? `\\n${personal}` : "",
+        `\\nI support responsible Canadian infrastructure, and I am asking ${target.salutation} to support practical Senate amendments to:`,
+        askLines,
+        `\\nThank you for passing this message along to ${target.salutation}'s office.`
+      ].filter(Boolean).join("\\n");
+    }
+
+    function buildEmail(target) {
+      const region = document.getElementById("regionSelect").value;
+      const name = document.getElementById("senderName").value.trim() || `A resident of ${region}`;
+      const personal = document.getElementById("personalNote").value.trim();
+      const asks = getSelectedAsks();
+      const subject = pick(SUBJECT_TEMPLATES, target.id.length).replace("{region}", region);
+      const opener = pick(OPENERS, target.id.length + 1).replace("{region}", region);
+      const closer = pick(CLOSERS, target.id.length + 2);
+
+      const askBullets = (asks.length ? asks : ["sunset", "conditions"]).map((k, idx) => {
+        const variants = ASK_COPY[k].emailVariants;
+        return `• ${pick(variants, idx + target.id.length)}`;
+      }).join("\\n\\n");
+
+      const body = [
+        `Dear ${target.salutation},`,
+        "",
+        opener,
+        ...(personal ? ["", personal] : []),
+        "",
+        "Before Bill C-39 moves to Third Reading, I respectfully ask that you support targeted amendments to put clear safeguards directly into the statute:",
+        "",
+        askBullets,
+        "",
+        closer,
+        "",
+        "Sincerely,",
+        name
+      ].join("\\n");
+
+      return { subject, body };
+    }
+
+    function openActionModal(target, mode) {
+      activeTarget = target;
+      activeMode = mode;
+      const hasPersonal = document.getElementById("personalNote").value.trim().length >= 12;
+      personalWarn.classList.toggle("show", !hasPersonal);
+
+      if (mode === "call") {
+        modalTitle.textContent = `45-Second Call Script — ${target.name}`;
+        modalSubtitle.textContent = `Ottawa Office: ${target.phone} • Leave a voicemail after hours — staffers log voicemails.`;
+        const script = buildCallScript(target);
+        modalBody.innerHTML = `
+          <div class="script-box" id="callScriptBox">${escapeHtml(script)}</div>
+          <div class="modal-actions">
+            <a class="btn btn-primary" href="tel:${target.phone.replace(/[^0-9]/g, "")}" id="dialNowBtn">📞 Dial ${target.phone}</a>
+            <button class="btn btn-secondary" type="button" id="copyScriptBtn">Copy Script</button>
+            <button class="btn btn-accent" type="button" id="markDoneBtn">Mark as Called ✓</button>
+          </div>
+        `;
+        document.getElementById("dialNowBtn").addEventListener("click", () => markContacted(target.id));
+        document.getElementById("markDoneBtn").addEventListener("click", () => {
+          markContacted(target.id);
+          closeModal();
+        });
+        document.getElementById("copyScriptBtn").addEventListener("click", (e) => {
+          copyText(script, e.target, "Copied Script ✓");
+        });
+      } else {
+        modalTitle.textContent = `Unique Email — ${target.name}`;
+        modalSubtitle.textContent = `To: ${target.email} (Edit freely before sending)`;
+        const { subject, body } = buildEmail(target);
+        const mailtoHref = `mailto:${encodeURIComponent(target.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        modalBody.innerHTML = `
+          <label class="field-label" for="emailSubjectInput">Subject Line</label>
+          <input type="text" id="emailSubjectInput" value="${escapeAttr(subject)}" style="margin-bottom:10px;" />
+          <label class="field-label" for="emailBodyInput">Message Body</label>
+          <textarea id="emailBodyInput" style="min-height:240px;margin-bottom:12px;">${escapeHtml(body)}</textarea>
+          <div class="modal-actions">
+            <a class="btn btn-primary" href="${mailtoHref}" id="openMailBtn">✉️ Open in Email App</a>
+            <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Full Email</button>
+            <button class="btn btn-secondary" type="button" id="shuffleBtn">↻ Shuffle Wording</button>
+            <button class="btn btn-accent" type="button" id="markEmailDoneBtn">Mark as Sent ✓</button>
+          </div>
+        `;
+
+        const subjEl = document.getElementById("emailSubjectInput");
+        const bodyEl = document.getElementById("emailBodyInput");
+        const mailBtn = document.getElementById("openMailBtn");
+
+        const syncMailto = () => {
+          mailBtn.href = `mailto:${encodeURIComponent(target.email)}?subject=${encodeURIComponent(subjEl.value)}&body=${encodeURIComponent(bodyEl.value)}`;
+        };
+        subjEl.addEventListener("input", syncMailto);
+        bodyEl.addEventListener("input", syncMailto);
+
+        mailBtn.addEventListener("click", () => markContacted(target.id));
+        document.getElementById("markEmailDoneBtn").addEventListener("click", () => {
+          markContacted(target.id);
+          closeModal();
+        });
+        document.getElementById("copyEmailBtn").addEventListener("click", (e) => {
+          const full = `To: ${target.email}\\nSubject: ${subjEl.value}\\n\\n${bodyEl.value}`;
+          copyText(full, e.target, "Copied Email ✓");
+          markContacted(target.id);
+        });
+        document.getElementById("shuffleBtn").addEventListener("click", () => {
+          variantSeed++;
+          openActionModal(target, "email");
+        });
+      }
+
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/"/g, "&quot;");
+    }
+
+    async function copyText(text, btn, successLabel) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = successLabel;
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch {
+        alert("Copy failed — please highlight and copy the text manually.");
+      }
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderSenators();
+      });
+    });
+
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("personalNote").value = chip.dataset.example;
+        document.getElementById("personalNote").focus();
+      });
+    });
+
+    senatorGrid.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const target = SENATORS.find(s => s.id === btn.dataset.id);
+      if (target) openActionModal(target, btn.dataset.action);
+    });
+
+    document.getElementById("emailCommitteeBtn").addEventListener("click", () => {
+      openActionModal(COMMITTEE_CLERK, "email");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("copyShareBtn").addEventListener("click", (e) => {
+      const url = window.location.href;
+      const msg = `Quick heads-up — Bill C-39 hits its final Senate vote by Dec 18. Even one Senate amendment (like restoring the 5-year sunset clause & protecting existing BC whale/salmon permit conditions) stops rushed pre-Christmas passage. Here's a 60-second tool with verified BC Senator numbers & scripts (zero tracking): ${url}`;
+      copyText(msg, e.target, "Share Message Copied ✓");
+    });
+
+    document.getElementById("copyRedditBtn").addEventListener("click", (e) => {
+      const url = window.location.href;
+      const msg = `I put together a free, open-source, zero-tracking single-page tool to help BC residents contact BC Senators & the Special Senate Committee (CSCF) on Bill C-39 before the December 18 final vote. It uses verified sencanada.ca phone numbers/emails, prioritizes short phone calls and personalized emails (not form letters), and focuses on winnable amendments like restoring the 5-year sunset clause and protecting existing BC environmental conditions: ${url}`;
+      copyText(msg, e.target, "Post Text Copied ✓");
+    });
+
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+    renderSenators();
+    renderAfterAction();
+  </script>
+</body>
+</html>
