@@ -1,5 +1,5 @@
 Bill C-39 BC Senate Action Tool — Outreach Copy
-Replace [LIVE_URL] and [GITHUB_URL] with your live site and repository links before sending or posting.
+Replace [https://bccitizenaction-able.github.io/BC-Senate-Tool/] and [GITHUB_URL] with your live site and repository links before sending or posting.
 1. Email Pitch to BC Environmental, Marine & Watershed Groups
 (Send to comms/campaigns leads at Raincoast, Ecojustice, Georgia Strait Alliance, Watershed Watch Salmon Society, West Coast Environmental Law, Islands Trust circles, or local streamkeepers.)
 
@@ -9,7 +9,7 @@ Hi [Name / Team],
 
 I'm an independent builder on Vancouver Island and I put together a quick, free, open-source web tool to help BC residents call or email BC Senators and the Special Senate Committee (CSCF) on Bill C-39 before the December 18 vote:
 
-Live tool: [LIVE_URL]Source code (MIT licence): [GITHUB_URL]
+Live tool: [https://bccitizenaction-able.github.io/BC-Senate-Tool/]Source code (MIT licence): [GITHUB_URL]
 
 A few quick details in case it's useful to share with your supporters or volunteers this week:
 
@@ -33,7 +33,7 @@ Regardless of where you sit politically on building Canadian infrastructure, the
 
 Because the House of Commons is already on winter break, if the Senate passes even one narrow amendment (like putting the sunset clause back in or protecting existing permit conditions), the bill can't be rushed into law before Christmas and has to go back to Parliament in January.
 
-I built a free, zero-tracking, open-source 60-second page with the verified Ottawa phone numbers, emails, and short call scripts for our BC Senators and the Senate committee reviewing the bill: [LIVE_URL]
+I built a free, zero-tracking, open-source 60-second page with the verified Ottawa phone numbers, emails, and short call scripts for our BC Senators and the Senate committee reviewing the bill: [https://bccitizenaction-able.github.io/BC-Senate-Tool/]
 
 No sign-ups, no mailing lists, no ads — just a quick way to leave a polite 45-second voicemail or send a real note in your own words. Even a couple hundred real calls from BC residents gets noticed in Senate offices.
 3. Reddit Post (r/britishcolumbia, r/VancouverIsland, r/nanaimo, r/VictoriaBC, r/CanadaPolitics)
@@ -43,7 +43,7 @@ Bill C-39 (Building Canada Strong Act) cleared the House and hits its Senate Thi
 
 Because identical copy-paste form letters usually get lumped into one tally by parliamentary staff, I threw together a single-file static page focused on short phone calls and personalized emails to BC Senators and the Special Senate Committee (CSCF):
 
-Live page: [LIVE_URL]
+Live page: [https://bccitizenaction-able.github.io/BC-Senate-Tool/]
 GitHub repo (MIT licence, single HTML file): [GITHUB_URL]
 
 What it does:
@@ -56,4 +56,4 @@ Zero analytics, zero cookies, zero email capture, no backend.
 
 If anyone spots an error in the Senator roster or wants to fork it for another province (or help pivot it to MPs in January if the Senate amends the bill), PRs are welcome.
 4. Short SMS / WhatsApp / Signal Share
-Hey — quick heads-up: Bill C-39 hits its final Senate vote by Dec 18. If BC Senators pass even one amendment (like putting the 5-year sunset clause back in and protecting existing Salish Sea salmon/whale permit conditions), it stops rushed pre-Christmas passage. I put together a quick 60-second page with verified BC Senator phone numbers & call scripts (no signup/tracking): [LIVE_URL] — takes 2 minutes to leave a voicemail if you've got a sec.
+Hey — quick heads-up: Bill C-39 hits its final Senate vote by Dec 18. If BC Senators pass even one amendment (like putting the 5-year sunset clause back in and protecting existing Salish Sea salmon/whale permit conditions), it stops rushed pre-Christmas passage. I put together a quick 60-second page with verified BC Senator phone numbers & call scripts (no signup/tracking): [https://bccitizenaction-able.github.io/BC-Senate-Tool/] — takes 2 minutes to leave a voicemail if you've got a sec.
