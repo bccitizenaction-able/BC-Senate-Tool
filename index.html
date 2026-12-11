@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17211d" />
   <title>Bill C-39 Senate Safeguards — 60-Second BC Civic Action Tool</title>
   <meta name="description" content="Bill C-39 hits a final Senate vote by Dec 18, 2026. Take 60 seconds to call or email BC Senators and CSCF committee members asking for a 5-year sunset clause and statutory environmental guardrails." />
 
@@ -403,21 +404,68 @@
       border-top: 1px solid var(--border);
     }
     footer a { color: var(--primary); }
+
+    /* ---- Fixes: postal-code step, mobile, accessibility ---- */
+    .skip-link {
+      position: absolute; left: -999px; top: 0; background: var(--primary); color: #fff;
+      padding: 10px 14px; z-index: 200; border-radius: 0 0 8px 0; font-weight: 600;
+    }
+    .skip-link:focus { left: 0; }
+    [hidden] { display: none !important; }
+    body.modal-open { overflow: hidden; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .script-box:focus-visible {
+      outline: 3px solid #1d4ed8; outline-offset: 2px;
+    }
+    .ask-item:focus-within { border-color: var(--primary); }
+    input[type="text"], select, textarea { font-size: 1rem; }
+    .btn, .tab-btn, .close-btn { min-height: 44px; }
+    .chip { min-height: 40px; padding: 7px 12px; }
+    .btn { text-align: center; }
+    .postal-row { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+    .postal-row input { flex: 1 1 140px; max-width: 220px; text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600; }
+    .postal-status { margin: 10px 0 0; font-size: 0.9rem; padding: 0; border-radius: 8px; }
+    .postal-status:empty { display: none; }
+    .postal-status.ok { background: #ecfdf5; border: 1px solid #6ee7b7; color: #064e3b; padding: 9px 12px; }
+    .postal-status.error { background: var(--accent-bg); border: 1px solid #fcd34d; color: #78350f; padding: 9px 12px; }
+    .privacy-note { font-size: 0.8rem; color: var(--muted); margin: 8px 0 0; }
+    .locked-note { background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px; padding: 14px; font-size: 0.92rem; color: var(--muted); }
+    .modal-hint { font-size: 0.84rem; color: var(--muted); margin: 12px 0 0; }
+    .modal-status { font-size: 0.86rem; color: #064e3b; margin: 8px 0 0; min-height: 1.2em; }
+    .share-status { font-size: 0.86rem; color: #064e3b; margin: 8px 0 0; min-height: 1.2em; }
+    .committee-bar code { overflow-wrap: anywhere; }
+    .sen-note, .ask-desc, .script-box { overflow-wrap: anywhere; }
+    @media (max-width: 600px) {
+      .container { padding: 14px 12px 48px; }
+      header.hero { padding: 18px 16px; }
+      .card { padding: 16px 14px; }
+      .topbar { font-size: 0.82rem; padding: 8px 12px; }
+      .modal-backdrop { padding: 0; align-items: flex-end; }
+      .modal { max-height: 94vh; border-radius: 14px 14px 0 0; padding: 16px 14px; }
+      .modal-actions .btn { flex: 1 1 100%; }
+      .tab-btn { flex: 1 1 100%; text-align: left; }
+      .postal-row input { max-width: none; }
+      .postal-row .btn { flex: 1 1 100%; }
+      .committee-bar .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to the tool</a>
 
-  <div class="topbar" id="countdownBar">
+  <div class="topbar" id="countdownBar" role="region" aria-label="Senate vote deadline">
     Senate Final Reading deadline on Bill C-39: <strong>December 18, 2026</strong> — <span id="countdownText">calculating...</span>
   </div>
 
-  <main class="container">
+  <main class="container" id="main">
     <header class="hero">
       <span class="eyebrow">Non-Partisan BC Civic Action • Open Source • Zero Tracking</span>
       <h1>Ask the Senate to Put Bill C-39 Safeguards in Ink, Not Pencil</h1>
       <p>
         Bill C-39 (the <em>Building Canada Strong Act</em>) cleared the House of Commons and faces a final Senate vote by <strong>December 18, 2026</strong>.
-        Because the House is adjourned for winter break, passing even <strong>one narrow Senate amendment</strong>—such as restoring the 5-year sunset clause or protecting existing BC environmental conditions—sends the bill back to Parliament in late January instead of rushing Royal Assent before Christmas.
+        Because the House of Commons is about to break for the winter, passing even <strong>one narrow Senate amendment</strong>—such as restoring the 5-year sunset clause or protecting existing BC environmental conditions—sends the bill back to Parliament in late January instead of rushing Royal Assent before Christmas.
       </p>
       <div class="callout-grid">
         <div class="callout">
@@ -444,6 +492,7 @@
         <button class="btn btn-primary" id="copyShareBtn" type="button">Copy Short Share Message (SMS / WhatsApp)</button>
         <button class="btn btn-secondary" id="copyRedditBtn" type="button">Copy Community Post (Reddit / Facebook)</button>
       </div>
+      <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
     </section>
 
     <section class="card">
@@ -455,13 +504,27 @@
         Parliamentary staffers filter out identical templates. One honest sentence about where you live or why you care turns a template into a real constituent contact.
       </p>
 
-      <div class="form-row">
+      <form id="postalForm" novalidate>
+        <label class="field-label" for="postalInput">Your BC postal code</label>
+        <div class="postal-row">
+          <input type="text" id="postalInput" name="postal" inputmode="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="e.g., V8W 1A1" aria-describedby="postalHelp postalStatus" />
+          <button class="btn btn-primary" type="submit">Find My Region</button>
+        </div>
+        <p class="privacy-note" id="postalHelp">
+          Only the first 3 characters are used, and only to pick the wording of your message (like &ldquo;writing from Vancouver Island&rdquo;). BC&rsquo;s senators represent the whole province. Your postal code never leaves this page and is not saved.
+        </p>
+        <p class="postal-status" id="postalStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="form-row" style="margin-top:14px;">
         <div>
-          <label class="field-label" for="regionSelect">Where in BC do you live?</label>
+          <label class="field-label" for="regionSelect">Your region (filled in from your postal code &mdash; or choose it yourself)</label>
           <select id="regionSelect">
+            <option value="">Select your region&hellip;</option>
             <option value="Vancouver Island">Vancouver Island</option>
             <option value="the Gulf Islands">Gulf Islands</option>
             <option value="the Lower Mainland / Fraser Valley">Lower Mainland / Fraser Valley</option>
+            <option value="the Sunshine Coast / Sea-to-Sky corridor">Sunshine Coast / Sea-to-Sky</option>
             <option value="the BC Interior">BC Interior</option>
             <option value="Northern BC / North Coast">Northern BC / North Coast</option>
             <option value="British Columbia">Elsewhere in British Columbia</option>
@@ -470,7 +533,7 @@
         </div>
         <div>
           <label class="field-label" for="senderName">Your Name &amp; Town (optional, for sign-off)</label>
-          <input type="text" id="senderName" placeholder="e.g., Alex M., Nanaimo, BC" />
+          <input type="text" id="senderName" autocomplete="name" placeholder="e.g., Alex M., Nanaimo, BC" />
         </div>
       </div>
 
@@ -478,7 +541,7 @@
         <label class="field-label" for="personalNote">One sentence in your own words: Why does this matter to you?</label>
         <textarea id="personalNote" placeholder="Example: I live on Vancouver Island and depend on a healthy Salish Sea and Fraser salmon runs, and I want clear legal safeguards alongside responsible economic growth."></textarea>
         <div class="chips" aria-label="Example ideas to adapt">
-          <button type="button" class="chip" data-example="I live near the Salish Sea and care deeply about protecting wild Fraser salmon and the 77 remaining Southern Resident killer whales alongside responsible trade.">Salish Sea &amp; salmon</button>
+          <button type="button" class="chip" data-example="I live near the Salish Sea and care deeply about protecting wild Fraser salmon and the endangered Southern Resident killer whales alongside responsible trade.">Salish Sea &amp; salmon</button>
           <button type="button" class="chip" data-example="I support strengthening Canada's economy, but permanent cabinet override powers without a sunset clause set a dangerous precedent for any future government.">Sunset clause &amp; democracy</button>
           <button type="button" class="chip" data-example="Our local fisheries and coastal tourism businesses rely on clean watersheds and binding environmental conditions that cannot be quietly weakened later.">Local coastal economy</button>
           <button type="button" class="chip" data-example="As a working Canadian, I am concerned about giving ministers open-ended Section 107 strike-intervention powers without an independent emergency threshold.">Fair bargaining (s. 107)</button>
@@ -547,13 +610,19 @@
         Start with <strong>Priority Targets</strong>—BC Senators on the Special Committee (CSCF) and committee leadership. Even 2 calls takes under 3 minutes.
       </p>
 
-      <div class="tabs" role="tablist">
-        <button class="tab-btn active" data-filter="priority" type="button">Priority Targets (5)</button>
-        <button class="tab-btn" data-filter="bc" type="button">All BC Senators (5)</button>
-        <button class="tab-btn" data-filter="cscf" type="button">Full CSCF Committee (15)</button>
+      <div class="locked-note" id="senatorsLocked">
+        Enter your postal code in Step 1 (or pick your region from the list) and your senators will appear here.
       </div>
 
-      <div class="senator-grid" id="senatorGrid"></div>
+      <div id="senatorsPanel" hidden>
+      <div class="tabs" role="tablist" aria-label="Which senators to show">
+        <button class="tab-btn active" id="tab-priority" role="tab" aria-selected="true" data-filter="priority" data-label="Priority Targets" type="button">Priority Targets</button>
+        <button class="tab-btn" id="tab-bc" role="tab" aria-selected="false" tabindex="-1" data-filter="bc" data-label="All BC Senators" type="button">All BC Senators</button>
+        <button class="tab-btn" id="tab-cscf" role="tab" aria-selected="false" tabindex="-1" data-filter="cscf" data-label="Full CSCF Committee" type="button">Full CSCF Committee</button>
+        <button class="tab-btn" id="tab-bcplus" role="tab" aria-selected="false" tabindex="-1" data-filter="bcplus" data-label="BC Senators + Committee" type="button">BC Senators + Committee</button>
+      </div>
+
+      <div class="senator-grid" id="senatorGrid" role="tabpanel"></div>
 
       <div class="committee-bar">
         <div>
@@ -561,6 +630,7 @@
           <code>cscf@sen.parl.gc.ca</code> (Special Senate Committee on the Building Canada Strong Act)
         </div>
         <button class="btn btn-secondary" id="emailCommitteeBtn" type="button">Draft Email to Committee Clerk</button>
+      </div>
       </div>
     </section>
 
@@ -575,14 +645,14 @@
     </footer>
   </main>
 
-  <div class="modal-backdrop" id="actionModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal">
+  <div class="modal-backdrop" id="actionModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-head">
         <div>
           <h3 id="modalTitle">Action</h3>
           <div id="modalSubtitle" style="font-size:0.85rem;color:var(--muted);margin-top:2px;"></div>
         </div>
-        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">✕</button>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Close dialog">✕</button>
       </div>
 
       <div class="warn-inline" id="personalWarn">
@@ -621,7 +691,7 @@
         priority: true,
         isBC: true,
         isCSCF: true,
-        note: "BC Independent Senator sitting directly on CSCF and Joint Chair of Scrutiny of Regulations."
+        note: "BC Independent Senator sitting directly on CSCF; joint chair of the Standing Joint Committee for the Scrutiny of Regulations."
       },
       {
         id: "yussuff",
@@ -917,10 +987,87 @@
       "Thank you for exercising the Senate's role of sober second thought on this fast-moving legislation and for considering these targeted safeguards before Third Reading."
     ];
 
-    let currentFilter = "priority";
+    /* ------------------------------------------------------------------
+       Postal code -> BC region (offline, no API, nothing is stored or sent).
+       Keyed on the FSA (first 3 characters). Source: Canada Post FSA list.
+       Senators represent the whole province, so this only picks the wording
+       used in the message ("writing to you from Vancouver Island").
+       ------------------------------------------------------------------ */
+    const REGION_LABELS = {
+      island:   "Vancouver Island",
+      gulf:     "the Gulf Islands",
+      lower:    "the Lower Mainland / Fraser Valley",
+      coast:    "the Sunshine Coast / Sea-to-Sky corridor",
+      interior: "the BC Interior",
+      north:    "Northern BC / North Coast",
+      bc:       "British Columbia"
+    };
 
-    let contactedIds = new Set(JSON.parse(localStorage.getItem("c39_contacted") || "[]"));
-|---|
+    const FSA_REGIONS = {
+      island:   "V8H V8L V8M V8N V8P V8R V8S V8T V8V V8W V8X V8Y V8Z V9A V9B V9C V9E V9G V9H V9J V9K V9L V9M V9N V9P V9R V9S V9T V9V V9W V9X V9Y V9Z V0P V0R V0S",
+      gulf:     "V8K",
+      lower:    "V1M V2P V2R V2S V2T V2V V2W V2X V2Y V2Z V3A V3B V3C V3E V3G V3H V3J V3K V3L V3M V3N V3R V3S V3T V3V V3W V3X V3Y V3Z V4A V4B V4C V4E V4G V4K V4L V4M V4N V4P V4R V4S V4W V4X V4Z V5A V5B V5C V5E V5G V5H V5J V5K V5L V5M V5N V5P V5R V5S V5T V5V V5W V5X V5Y V5Z V6A V6B V6C V6E V6G V6H V6J V6K V6L V6M V6N V6P V6R V6S V6T V6V V6W V6X V6Y V6Z V7A V7B V7C V7E V7G V7H V7J V7K V7L V7M V7N V7P V7R V7S V7T V7V V7W V7X V7Y V0M",
+      coast:    "V7Z V8A V8B V8E",
+      interior: "V1A V1B V1C V1E V1H V1K V1L V1N V1P V1R V1S V1T V1V V1W V1X V1Y V1Z V2A V2B V2C V2E V2G V2H V2J V4T V4V V4Y V0A V0B V0E V0G V0H V0K V0L V0X",
+      north:    "V1G V1J V2K V2L V2M V2N V8C V8G V8J V0C V0J V0T V0V V0W",
+      // V0N spans North Island, Sunshine Coast, Sea-to-Sky and the southern Gulf Islands,
+      // so it gets the province-wide wording (the user can pick a region below).
+      bc:       "V0N"
+    };
+
+    const FSA_TO_REGION = {};
+    Object.keys(FSA_REGIONS).forEach(key => {
+      FSA_REGIONS[key].split(" ").forEach(fsa => { FSA_TO_REGION[fsa] = key; });
+    });
+
+    // Canadian postal codes never use D, F, I, O, Q or U.
+    const POSTAL_RE = /^([ABCEGHJ-NPRSTVXY])(\d)([ABCEGHJ-NPRSTV-Z])(?:[ -]?(\d)([ABCEGHJ-NPRSTV-Z])(\d))?$/;
+
+    function lookupPostal(raw) {
+      const code = String(raw || "").toUpperCase().replace(/\s+/g, " ").trim();
+      if (!code) {
+        return { ok: false, kind: "empty", message: "Type your postal code first (for example V8W 1A1)." };
+      }
+      const m = POSTAL_RE.exec(code);
+      if (!m) {
+        return { ok: false, kind: "format", message: "That doesn't look like a Canadian postal code. Try the format V8W 1A1 (just the first 3 characters, like V8W, also works)." };
+      }
+      if (m[1] !== "V") {
+        return { ok: false, kind: "notbc", message: "Thanks for checking! Postal codes starting with \u201C" + m[1] + "\u201D aren't in British Columbia. BC codes start with V. This tool is for BC residents because it contacts BC's senators. If you do live in BC, double-check the code. Otherwise you can still choose a region in the list below." };
+      }
+      const fsa = m[1] + m[2] + m[3];
+      const key = FSA_TO_REGION[fsa];
+      if (!key) {
+        return { ok: false, kind: "unknown", message: "We couldn't match " + fsa + " to a BC area. Please check for typos, or pick your region from the list below." };
+      }
+      return { ok: true, key: key, fsa: fsa, region: REGION_LABELS[key] };
+    }
+
+    /* ------------------------------------------------------------------ */
+
+    let currentFilter = "priority";
+    let activeTarget = null;
+    let lastFocus = null;
+    let regionConfirmed = false;
+
+    // Contacted tracker lives only in this browser's localStorage.
+    // Wrapped in try/catch because private modes can block storage, and one
+    // bad read must never stop the rest of the page from loading.
+    function loadContacted() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("c39_contacted") || "[]");
+        return new Set(Array.isArray(parsed) ? parsed.filter(x => typeof x === "string") : []);
+      } catch (err) {
+        return new Set();
+      }
+    }
+    function saveContacted() {
+      try {
+        localStorage.setItem("c39_contacted", JSON.stringify([...contactedIds]));
+      } catch (err) { /* storage unavailable: tracker just won't persist */ }
+    }
+    let contactedIds = loadContacted();
+
     let activeMode = "call";
     let variantSeed = Math.floor(Math.random() * 100);
 
@@ -932,9 +1079,15 @@
     const personalWarn = document.getElementById("personalWarn");
     const afterActionBox = document.getElementById("afterActionBox");
     const contactCount = document.getElementById("contactCount");
+    const regionSelect = document.getElementById("regionSelect");
+    const postalInput = document.getElementById("postalInput");
+    const postalStatus = document.getElementById("postalStatus");
+    const senatorsLocked = document.getElementById("senatorsLocked");
+    const senatorsPanel = document.getElementById("senatorsPanel");
 
     function updateCountdown() {
-      const deadline = new Date("2026-12-18T17:00:00-05:00");
+      // The Senate's order calls for a final vote by Dec 18; count down to the end of that day (Ottawa time).
+      const deadline = new Date("2026-12-18T23:59:59-05:00");
       const now = new Date();
       const diffMs = deadline - now;
       const el = document.getElementById("countdownText");
@@ -955,9 +1108,13 @@
       return arr[(variantSeed + offset) % arr.length];
     }
 
+    function currentRegion() {
+      return regionSelect.value || REGION_LABELS.bc;
+    }
+
     function markContacted(id) {
       contactedIds.add(id);
-      localStorage.setItem("c39_contacted", JSON.stringify([...contactedIds]));
+      saveContacted();
       renderAfterAction();
       renderSenators();
     }
@@ -969,12 +1126,24 @@
       }
     }
 
-    function renderSenators() {
-      const list = SENATORS.filter(s => {
-        if (currentFilter === "priority") return s.priority;
-        if (currentFilter === "bc") return s.isBC;
+    function senatorsForFilter(filter) {
+      return SENATORS.filter(s => {
+        if (filter === "priority") return s.priority;
+        if (filter === "bc") return s.isBC;
+        if (filter === "bcplus") return s.isBC || s.isCSCF;
         return s.isCSCF;
       });
+    }
+
+    function updateTabCounts() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const f = btn.dataset.filter;
+        btn.textContent = `${btn.dataset.label} (${senatorsForFilter(f).length})`;
+      });
+    }
+
+    function renderSenators() {
+      const list = senatorsForFilter(currentFilter);
 
       senatorGrid.innerHTML = list.map(s => {
         const done = contactedIds.has(s.id);
@@ -990,16 +1159,40 @@
               <div class="sen-note">${s.note}</div>
             </div>
             <div class="sen-actions">
-              <button class="btn btn-primary" type="button" data-action="call" data-id="${s.id}">📞 Call Office</button>
-              <button class="btn btn-secondary" type="button" data-action="email" data-id="${s.id}">✉️ Email</button>
+              <button class="btn btn-primary" type="button" data-action="call" data-id="${s.id}" aria-label="Call the office of ${s.name}">📞 Call Office</button>
+              <button class="btn btn-secondary" type="button" data-action="email" data-id="${s.id}" aria-label="Write an email to ${s.name}">✉️ Email</button>
             </div>
           </article>
         `;
       }).join("");
     }
 
+    function setRegionConfirmed(on) {
+      regionConfirmed = on;
+      senatorsLocked.hidden = on;
+      senatorsPanel.hidden = !on;
+    }
+
+    function showPostalStatus(kind, text) {
+      postalStatus.className = "postal-status " + kind;
+      postalStatus.textContent = text;
+    }
+
+    function handlePostalLookup() {
+      const result = lookupPostal(postalInput.value);
+      postalInput.setAttribute("aria-invalid", result.ok ? "false" : "true");
+      if (!result.ok) {
+        showPostalStatus("error", result.message);
+        return false;
+      }
+      regionSelect.value = REGION_LABELS[result.key];
+      setRegionConfirmed(true);
+      showPostalStatus("ok", `Got it — ${result.fsa} looks like ${result.region}. Your message will say you're writing from there. (Wrong? Change it in the list below.) Your postal code is not saved or sent anywhere.`);
+      return true;
+    }
+
     function buildCallScript(target) {
-      const region = document.getElementById("regionSelect").value;
+      const region = currentRegion();
       const name = document.getElementById("senderName").value.trim() || "[Your Name]";
       const personal = document.getElementById("personalNote").value.trim();
       const asks = getSelectedAsks();
@@ -1018,7 +1211,7 @@
     }
 
     function buildEmail(target) {
-      const region = document.getElementById("regionSelect").value;
+      const region = currentRegion();
       const name = document.getElementById("senderName").value.trim() || `A resident of ${region}`;
       const personal = document.getElementById("personalNote").value.trim();
       const asks = getSelectedAsks();
@@ -1050,9 +1243,26 @@
       return { subject, body };
     }
 
+    // mailto: links need the subject/body percent-encoded, with CRLF line breaks
+    // (some mail apps collapse bare LF). The address itself stays readable.
+    // Many mail apps and browsers cut off very long mailto: links, so we warn and
+    // point people to the copy button when the link gets long.
+    const MAILTO_SOFT_LIMIT = 1900;
+    function buildMailto(address, subject, body) {
+      const crlf = body.replace(/\r?\n/g, "\r\n");
+      return `mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(crlf)}`;
+    }
+
+    function flashStatus(el, text) {
+      el.textContent = text;
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.textContent = ""; }, 6000);
+    }
+
     function openActionModal(target, mode) {
       activeTarget = target;
       activeMode = mode;
+      if (!modal.classList.contains("open")) lastFocus = document.activeElement;
       const hasPersonal = document.getElementById("personalNote").value.trim().length >= 12;
       personalWarn.classList.toggle("show", !hasPersonal);
 
@@ -1061,74 +1271,118 @@
         modalSubtitle.textContent = `Ottawa Office: ${target.phone} • Leave a voicemail after hours — staffers log voicemails.`;
         const script = buildCallScript(target);
         modalBody.innerHTML = `
-          <div class="script-box" id="callScriptBox">${escapeHtml(script)}</div>
+          <div class="script-box" id="callScriptBox" tabindex="0" aria-label="Call script">${escapeHtml(script)}</div>
           <div class="modal-actions">
-            <a class="btn btn-primary" href="tel:${target.phone.replace(/[^0-9]/g, "")}" id="dialNowBtn">📞 Dial ${target.phone}</a>
+            <a class="btn btn-primary" href="tel:+1${target.phone.replace(/[^0-9]/g, "")}" id="dialNowBtn">📞 Dial ${target.phone}</a>
             <button class="btn btn-secondary" type="button" id="copyScriptBtn">Copy Script</button>
             <button class="btn btn-accent" type="button" id="markDoneBtn">Mark as Called ✓</button>
           </div>
+          <p class="modal-status" id="modalStatus" role="status" aria-live="polite"></p>
         `;
+        const status = document.getElementById("modalStatus");
         document.getElementById("dialNowBtn").addEventListener("click", () => markContacted(target.id));
         document.getElementById("markDoneBtn").addEventListener("click", () => {
           markContacted(target.id);
           closeModal();
         });
         document.getElementById("copyScriptBtn").addEventListener("click", (e) => {
-          copyText(script, e.target, "Copied Script ✓");
+          copyText(script, e.currentTarget, "Copied Script ✓", status);
         });
       } else {
         modalTitle.textContent = `Unique Email — ${target.name}`;
         modalSubtitle.textContent = `To: ${target.email} (Edit freely before sending)`;
         const { subject, body } = buildEmail(target);
-        const mailtoHref = `mailto:${encodeURIComponent(target.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         modalBody.innerHTML = `
           <label class="field-label" for="emailSubjectInput">Subject Line</label>
           <input type="text" id="emailSubjectInput" value="${escapeAttr(subject)}" style="margin-bottom:10px;" />
           <label class="field-label" for="emailBodyInput">Message Body</label>
           <textarea id="emailBodyInput" style="min-height:240px;margin-bottom:12px;">${escapeHtml(body)}</textarea>
           <div class="modal-actions">
-            <a class="btn btn-primary" href="${mailtoHref}" id="openMailBtn">✉️ Open in Email App</a>
-            <button class="btn btn-secondary" type="button" id="copyAddressBtn">Copy Address</button>
+            <a class="btn btn-primary" href="#" id="openMailBtn">✉️ Open in Email App</a>
             <button class="btn btn-secondary" type="button" id="copyEmailBtn">Copy Full Email</button>
+            <button class="btn btn-secondary" type="button" id="copyAddressBtn">Copy Address</button>
             <button class="btn btn-secondary" type="button" id="shuffleBtn">↻ Shuffle Wording</button>
             <button class="btn btn-accent" type="button" id="markEmailDoneBtn">Mark as Sent ✓</button>
           </div>
+          <p class="modal-hint">Nothing opened? You may not have an email app set up on this device (for example if you use Gmail or Outlook in your browser). Tap <strong>Copy Full Email</strong> and paste it into a new message to ${escapeHtml(target.email)}.</p>
+          <p class="modal-status" id="modalStatus" role="status" aria-live="polite"></p>
         `;
 
         const subjEl = document.getElementById("emailSubjectInput");
         const bodyEl = document.getElementById("emailBodyInput");
         const mailBtn = document.getElementById("openMailBtn");
+        const status = document.getElementById("modalStatus");
 
         const syncMailto = () => {
-          mailBtn.href = `mailto:${encodeURIComponent(target.email)}?subject=${encodeURIComponent(subjEl.value)}&body=${encodeURIComponent(bodyEl.value)}`;
+          mailBtn.href = buildMailto(target.email, subjEl.value, bodyEl.value);
         };
+        syncMailto();
         subjEl.addEventListener("input", syncMailto);
         bodyEl.addEventListener("input", syncMailto);
 
-        mailBtn.addEventListener("click", () => markContacted(target.id));
+        mailBtn.addEventListener("click", () => {
+          syncMailto();
+          if (mailBtn.href.length > MAILTO_SOFT_LIMIT) {
+            // Long messages can be trimmed by some mail apps, so also put the full text on the clipboard.
+            copyToClipboard(`To: ${target.email}\nSubject: ${subjEl.value}\n\n${bodyEl.value}`).then(ok => {
+              flashStatus(status, ok
+                ? "This message is long, so some email apps may cut it off. The full email was also copied — if anything is missing, paste it into your message."
+                : "This message is long, so some email apps may cut it off. If anything is missing, use Copy Full Email.");
+            });
+          }
+          markContacted(target.id);
+        });
         document.getElementById("markEmailDoneBtn").addEventListener("click", () => {
           markContacted(target.id);
           closeModal();
         });
         document.getElementById("copyAddressBtn").addEventListener("click", (e) => {
-          copyText(target.email, e.target, "Address Copied ✓");
+          copyText(target.email, e.currentTarget, "Address Copied ✓", status);
         });
         document.getElementById("copyEmailBtn").addEventListener("click", (e) => {
           const full = `To: ${target.email}\nSubject: ${subjEl.value}\n\n${bodyEl.value}`;
-          copyText(full, e.target, "Copied Email ✓");
+          copyText(full, e.currentTarget, "Copied Email ✓", status);
           markContacted(target.id);
         });
         document.getElementById("shuffleBtn").addEventListener("click", () => {
           variantSeed++;
           openActionModal(target, "email");
+          document.getElementById("shuffleBtn").focus();
         });
       }
 
       modal.classList.add("open");
+      document.body.classList.add("modal-open");
+      if (!modalBody.contains(document.activeElement)) {
+        document.getElementById("closeModalBtn").focus();
+      }
     }
 
     function closeModal() {
+      if (!modal.classList.contains("open")) return;
       modal.classList.remove("open");
+      document.body.classList.remove("modal-open");
+      let back = null;
+      if (activeTarget) {
+        back = senatorGrid.querySelector(`button[data-id="${activeTarget.id}"][data-action="${activeMode}"]`);
+      }
+      if (!back && lastFocus && document.contains(lastFocus)) back = lastFocus;
+      if (!back) back = document.getElementById("emailCommitteeBtn");
+      if (back) back.focus();
+      lastFocus = null;
+    }
+
+    // Keep keyboard focus inside the open dialog.
+    function trapFocus(e) {
+      if (e.key !== "Tab" || !modal.classList.contains("open")) return;
+      const focusables = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!modal.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
     }
 
     function escapeHtml(str) {
@@ -1138,23 +1392,70 @@
       return escapeHtml(str).replace(/"/g, "&quot;");
     }
 
-    async function copyText(text, btn, successLabel) {
+    // Clipboard with a fallback for browsers/pages where navigator.clipboard isn't available
+    // (older browsers, some in-app browsers). Resolves true on success.
+    async function copyToClipboard(text) {
       try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = successLabel;
-        setTimeout(() => { btn.textContent = orig; }, 1800);
-      } catch {
-        alert("Copy failed — please highlight and copy the text manually.");
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (err) { /* fall through to the legacy method */ }
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "0";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (err) {
+        return false;
       }
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentFilter = btn.dataset.filter;
-        renderSenators();
+    async function copyText(text, btn, successLabel, statusEl) {
+      const ok = await copyToClipboard(text);
+      if (ok) {
+        const orig = btn.dataset.origLabel || btn.textContent;
+        btn.dataset.origLabel = orig;
+        btn.textContent = successLabel;
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } else if (statusEl) {
+        flashStatus(statusEl, "Copy didn't work on this device — please select the text and copy it manually.");
+      } else {
+        window.alert("Copy didn't work on this device — please select the text and copy it manually.");
+      }
+    }
+
+    const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+    function selectTab(btn, focus) {
+      tabButtons.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+      });
+      senatorGrid.setAttribute("aria-labelledby", btn.id);
+      currentFilter = btn.dataset.filter;
+      renderSenators();
+      if (focus) btn.focus();
+    }
+    tabButtons.forEach((btn, i) => {
+      btn.addEventListener("click", () => selectTab(btn, false));
+      btn.addEventListener("keydown", (e) => {
+        let next = null;
+        if (e.key === "ArrowRight") next = tabButtons[(i + 1) % tabButtons.length];
+        else if (e.key === "ArrowLeft") next = tabButtons[(i - 1 + tabButtons.length) % tabButtons.length];
+        else if (e.key === "Home") next = tabButtons[0];
+        else if (e.key === "End") next = tabButtons[tabButtons.length - 1];
+        if (next) { e.preventDefault(); selectTab(next, true); }
       });
     });
 
@@ -1163,6 +1464,33 @@
         document.getElementById("personalNote").value = chip.dataset.example;
         document.getElementById("personalNote").focus();
       });
+    });
+
+    // Step 1: postal code -> region
+    document.getElementById("postalForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      handlePostalLookup();
+    });
+    postalInput.addEventListener("input", () => {
+      // Be forgiving while typing: show a tidy upper-case code, and re-check once 3+ characters are in.
+      const pos = postalInput.selectionStart;
+      postalInput.value = postalInput.value.toUpperCase();
+      try { postalInput.setSelectionRange(pos, pos); } catch (err) { /* ignore */ }
+      if (postalInput.value.replace(/\s/g, "").length >= 3) {
+        handlePostalLookup();
+      } else {
+        postalInput.removeAttribute("aria-invalid");
+        showPostalStatus("", "");
+      }
+    });
+    regionSelect.addEventListener("change", () => {
+      // Choosing a region by hand also unlocks the senator list (e.g. if someone prefers not to enter a postal code).
+      setRegionConfirmed(Boolean(regionSelect.value));
+      const fromPostal = lookupPostal(postalInput.value);
+      if (!fromPostal.ok || REGION_LABELS[fromPostal.key] !== regionSelect.value) {
+        showPostalStatus("", "");
+        postalInput.removeAttribute("aria-invalid");
+      }
     });
 
     senatorGrid.addEventListener("click", (e) => {
@@ -1178,23 +1506,31 @@
 
     document.getElementById("closeModalBtn").addEventListener("click", closeModal);
     modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+      trapFocus(e);
+    });
+
+    function pageUrl() {
+      return window.location.origin + window.location.pathname;
+    }
 
     document.getElementById("copyShareBtn").addEventListener("click", (e) => {
-      const url = window.location.href;
+      const url = pageUrl();
       const msg = `Quick heads-up — Bill C-39 hits its final Senate vote by Dec 18. Even one Senate amendment (like restoring the 5-year sunset clause & protecting existing BC whale/salmon permit conditions) stops rushed pre-Christmas passage. Here's a 60-second tool with verified BC Senator numbers & scripts (zero tracking): ${url}`;
-      copyText(msg, e.target, "Share Message Copied ✓");
+      copyText(msg, e.currentTarget, "Share Message Copied ✓", document.getElementById("shareStatus"));
     });
 
     document.getElementById("copyRedditBtn").addEventListener("click", (e) => {
-      const url = window.location.href;
+      const url = pageUrl();
       const msg = `I put together a free, open-source, zero-tracking single-page tool to help BC residents contact BC Senators & the Special Senate Committee (CSCF) on Bill C-39 before the December 18 final vote. It uses verified sencanada.ca phone numbers/emails, prioritizes short phone calls and personalized emails (not form letters), and focuses on winnable amendments like restoring the 5-year sunset clause and protecting existing BC environmental conditions: ${url}`;
-      copyText(msg, e.target, "Post Text Copied ✓");
+      copyText(msg, e.currentTarget, "Post Text Copied ✓", document.getElementById("shareStatus"));
     });
 
+    updateTabCounts();
+    selectTab(tabButtons[0], false);
     updateCountdown();
     setInterval(updateCountdown, 60000);
-    renderSenators();
     renderAfterAction();
   </script>
 </body>
